@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model WorkType {
+  id      Int         @id @default(autoincrement())
+  name    String      @unique
+  unit    String
+  entries WorkEntry[]
+}
+
+model WorkEntry {
+  id         Int      @id @default(autoincrement())
+  date       DateTime
+  workType   WorkType @relation(fields: [workTypeId], references: [id])
+  workTypeId Int
+  volume     Float
+  executor   String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([date])
+}
